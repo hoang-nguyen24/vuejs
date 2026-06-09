@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+        <div id="app">
+            {{ count }}
+
+            <button @click="count++">+</button>
+
+            <input type="text" v-model="input" />
+            <h3>{{input }}</h3>
+        </div>
+
+        <script>
+            const { createApp, ref } = Vue
+
+            createApp({
+                setup() {
+                    const input = ref(null)
+                    const count = ref(0)
+
+                    return {
+                        count,
+                        input,
+                    }
+                },
+            }).mount('#app')
+        </script>
+    </body>
+</html>
